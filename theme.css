@@ -2118,3 +2118,72 @@ body.is-mobile.is-ios .rb-home {
   body.is-mobile.is-ios .rb-home,
   body.is-mobile.is-ios.is-hidden-nav .rb-home { animation: none; }
 }
+
+/* ═══════════ Export to PDF ═══════════
+   Only affects File → Export to PDF and printing, never the screen.
+   1. An embedded PDF can't be printed by Obsidian: it came out as an empty
+      viewer toolbar plus a blank page. Print its file name instead.
+   2. Keep headings with what follows them; don't cut a table row,
+      list item or image across two pages.
+   3. Embedded notes print flat: no card, no indent, no gap under the title. */
+@media print {
+    /* 1 */
+    .internal-embed.pdf-embed {
+        display: block !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 4px 0 !important;
+        break-inside: avoid;
+    }
+    .internal-embed.pdf-embed > * {
+        display: none !important;
+    }
+    .internal-embed.pdf-embed::before {
+        content: "\1F4C4\00A0" attr(src);
+        display: block;
+        padding: 8px 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: .9em;
+    }
+
+    /* 2 */
+    h1, h2, h3, h4, h5, h6 {
+        break-after: avoid;
+        page-break-after: avoid;
+        break-inside: avoid;
+    }
+    /* reserve room under a heading so it can't be the last thing on a page */
+    h1::after, h2::after, h3::after, h4::after, h5::after, h6::after {
+        content: "";
+        display: block;
+        height: 90px;
+        margin-bottom: -90px;
+    }
+    tr, li, img, pre, blockquote, .callout {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+    table {
+        break-inside: auto;
+    }
+
+    /* 3 */
+    .markdown-embed {
+        --embed-background: transparent;
+        --embed-padding: 0;
+        border-radius: 0;
+        background: none !important;
+    }
+    .markdown-embed .markdown-embed-content,
+    .markdown-embed .markdown-preview-view,
+    .markdown-embed .markdown-preview-sizer {
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: 0 !important;
+    }
+    .markdown-embed .markdown-preview-pusher,
+    .markdown-embed .mod-header:empty {
+        display: none !important;
+    }
+}
