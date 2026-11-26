@@ -53,10 +53,30 @@
     --callout-icon : circle-check;
 }
 
-/* Remove indentation from embedded notes */
-/* Remove vertical line from embedded sections */
-.markdown-embed::before {
-    display: none !important;
+/* ═══════════ Embedded notes ═══════════
+   ![[note]] embeds: a soft rounded card instead of Obsidian's accent bar
+   on the left. Same look as the quote card on the homepage. Done with
+   Obsidian's own embed variables, so it works in reading view and Live
+   Preview on every device. Hover previews keep their normal look. */
+body {
+    --pf-embed-bg: color-mix(in srgb, var(--text-normal) 6%, var(--background-primary));
+    --embed-border-start: none;
+    --embed-border-end: none;
+    --embed-border-top: none;
+    --embed-border-bottom: none;
+    --embed-background: var(--pf-embed-bg);
+    --embed-padding: 14px 18px;
+}
+@supports not (color: color-mix(in srgb, red 50%, blue)) {
+    body { --pf-embed-bg: rgba(136, 136, 156, .09); }
+}
+.markdown-embed {
+    border-radius: 16px;
+}
+.popover .markdown-embed {
+    --embed-background: transparent;
+    --embed-padding: 0;
+    border-radius: 0;
 }
 
 
