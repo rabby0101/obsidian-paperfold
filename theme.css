@@ -1399,7 +1399,7 @@ body.is-mobile.is-android .rb-home:active {
    Obsidian's own leftSplit/rightSplit collapsed state — the same check
    alignHome() already ran. Doing it from the API rather than guessing a
    CSS hook means it can't drift if Obsidian renames a class. */
-body.is-mobile.is-android.rb-drawer-open .mobile-navbar {
+html body.is-mobile.rb-drawer-open .mobile-navbar {
   display: none !important;
 }
 
@@ -1943,4 +1943,158 @@ body.is-mobile.is-ios .rb-home {
   bottom: 8px !important;
   color: var(--text-normal) !important;
   background: color-mix(in srgb, var(--interactive-accent) 30%, color-mix(in srgb, var(--background-primary) 55%, transparent)) !important;
+}
+
+/* iOS: home button and dock on one baseline.
+   The homepage plugin lifts the button with an inline `translate` so its
+   centre sits on the navbar's top edge — right for Android's centre
+   notch, wrong for iOS where the button sits beside the pill. Cancel the
+   lift on iOS (hiding on scroll uses .rb-dock-gone scale/opacity, not
+   translate). Without the lift the button landed 24px below the pill
+   (measured from an iPhone screenshot: the pill sits 32px above the
+   WebView's bottom, not 8px), so the bottom offset is 32px.
+   Colours are left to the accent-tinted glass rule above. */
+body.is-mobile.is-ios .rb-home {
+  translate: none !important;
+  bottom: 32px !important;
+}
+
+/* ═══════════ iOS: teardrop dock ═══════════
+   Obsidian hides the navbar on scroll by putting `is-hidden-nav` on
+   <body> (seen in Web Inspector on the iPhone). On iOS we take that over:
+   instead of sliding away, the pill squeezes toward its left end and
+   drips into the home button, which swells once as it "swallows" it and
+   stays on screen. Scrolling back up pours the pill out again and it
+   settles smoothly, no overshoot. Hide = ease-in, show = ease-out. Android is untouched. */
+body.is-mobile.is-ios .mobile-navbar {
+  transform-origin: left center !important;
+  transition:
+    transform .3s cubic-bezier(.22, 1, .36, 1),
+    opacity .1s ease,
+    border-radius .24s ease !important;
+}
+body.is-mobile.is-ios .mobile-navbar > * {
+  transition: opacity .12s ease .12s;
+}
+
+html body.is-mobile.is-ios.is-hidden-nav .mobile-navbar {
+  /* override whatever Obsidian uses to slide the bar off */
+  translate: none !important;
+  bottom: 0px !important;
+  visibility: visible !important;
+  display: flex !important;
+  /* the drop: narrow, slightly round, pulled into the button */
+  transform: translateX(-10px) scale(.06, .62) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition:
+    transform .22s cubic-bezier(.55, 0, .85, .25),
+    opacity .08s ease .14s !important;
+}
+html body.is-mobile.is-ios.is-hidden-nav .mobile-navbar > * {
+  opacity: 0;
+  transition: opacity .06s ease;
+}
+
+/* home button: gulp when the drop lands, a small push when it pours out */
+@keyframes rb-ios-gulp {
+  0%   { transform: scale(1, 1); }
+  35%  { transform: scale(1.16, .88); }
+  60%  { transform: scale(.94, 1.07); }
+  80%  { transform: scale(1.03, .98); }
+  100% { transform: scale(1, 1); }
+}
+@keyframes rb-ios-pour {
+  0%   { transform: scale(1, 1); }
+  35%  { transform: scale(.93, 1.05); }
+  100% { transform: scale(1, 1); }
+}
+body.is-mobile.is-ios .rb-home {
+  transform-origin: center bottom;
+  animation: rb-ios-pour .27s cubic-bezier(.22, 1, .36, 1);
+}
+body.is-mobile.is-ios.is-hidden-nav .rb-home {
+  animation: rb-ios-gulp .36s ease-out .16s both;
+}
+/* the plugin marks the button `rb-dock-gone` once the pill is invisible;
+   in the teardrop the button stays, so ignore that on iOS */
+body.is-mobile.is-ios .rb-home.rb-dock-gone {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+/* iOS: sidebar swipe uses the same teardrop.
+   Opening a drawer used to cut both elements with display:none. Now the
+   pill drips into the home button, then the button sinks away under the
+   drawer. Closing reverses it: the button rises first, then the pill
+   pours out of it. `rb-drawer-open` (on <body>) and `.is-hidden` (on the
+   button) are both set by the homepage plugin. */
+html body.is-mobile.is-ios.rb-drawer-open .mobile-navbar {
+  display: flex !important;
+  translate: none !important;
+  visibility: visible !important;
+  transform: translateX(-10px) scale(.06, .62) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition:
+    transform .18s cubic-bezier(.55, 0, .85, .25),
+    opacity .07s ease .12s !important;
+}
+html body.is-mobile.is-ios.rb-drawer-open .mobile-navbar > * {
+  opacity: 0;
+  transition: opacity .05s ease;
+}
+/* pour back out only after the button is back up */
+html body.is-mobile.is-ios:not(.rb-drawer-open):not(.is-hidden-nav) .mobile-navbar {
+  transition:
+    transform .3s cubic-bezier(.22, 1, .36, 1) .1s,
+    opacity .1s ease .1s,
+    border-radius .24s ease !important;
+}
+
+html body.is-mobile.is-ios .rb-home {
+  transition: transform .19s cubic-bezier(.22, 1, .36, 1), opacity .13s ease;
+}
+html body.is-mobile.is-ios .rb-home.is-hidden {
+  display: flex !important;
+  transform: translateY(14px) scale(.55) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  animation: none !important;
+  /* wait for the drop to land before sinking */
+  transition: transform .16s cubic-bezier(.55, 0, .85, .25) .16s, opacity .11s ease .19s;
+}
+
+/* iOS: home button sits right next to the pill (10px gap) instead of at
+   the far left edge. The pill's width is pinned to what it renders at
+   with four icons (232px, measured from an iPhone screenshot) so the
+   button's position can be worked out in CSS. Add or remove a navbar
+   button and --rb-ios-pill-w needs changing with it. */
+body.is-mobile.is-ios {
+  --rb-ios-pill-w: 232px;
+  --rb-ios-gap: 10px;
+}
+/* the button + gap + pill are centred as one group */
+body.is-mobile.is-ios {
+  --rb-ios-side: calc((100vw - var(--rb-ios-dock) - var(--rb-ios-gap) - var(--rb-ios-pill-w)) / 2);
+}
+body.is-mobile.is-ios .mobile-navbar {
+  width: var(--rb-ios-pill-w) !important;
+  max-width: var(--rb-ios-pill-w) !important;
+  margin-left: auto !important;
+  margin-right: var(--rb-ios-side) !important;
+}
+body.is-mobile.is-ios .rb-home {
+  left: var(--rb-ios-side) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.is-mobile.is-ios .mobile-navbar,
+  html body.is-mobile.is-ios.is-hidden-nav .mobile-navbar,
+  html body.is-mobile.is-ios.rb-drawer-open .mobile-navbar,
+  html body.is-mobile.is-ios:not(.rb-drawer-open):not(.is-hidden-nav) .mobile-navbar,
+  html body.is-mobile.is-ios .rb-home,
+  html body.is-mobile.is-ios .rb-home.is-hidden { transition: opacity .12s ease !important; }
+  body.is-mobile.is-ios .rb-home,
+  body.is-mobile.is-ios.is-hidden-nav .rb-home { animation: none; }
 }
