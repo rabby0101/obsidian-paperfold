@@ -9,3 +9,7 @@ An Obsidian theme by Sk Fazla Rabby, built on the default theme. Made to pair wi
 3. Settings → Appearance → Themes → Paperfold.
 
 Pick any accent colour under Appearance; the theme follows it.
+
+## License
+
+Copyright © 2026 Sk Fazla Rabby. All rights reserved. Free to install and use; copying, modifying and redistributing are not allowed. See [LICENSE](LICENSE).
