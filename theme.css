@@ -2187,3 +2187,50 @@ body.is-mobile.is-ios .rb-home {
         display: none !important;
     }
 }
+
+
+/* ============================================================
+   MOBILE — show the note name under the banner
+   The header (with the breadcrumb title) is hidden on mobile, and the
+   inline title is hidden everywhere to avoid a duplicate on desktop.
+   That left phones and tablets with no file name at all, so mobile
+   gets the inline title back. Desktop keeps the title bar only.
+
+   The inline title comes before the banner in the page, and the banner
+   is absolutely positioned at the top, so the title sat underneath it.
+   In reading view the icon is taken out of the flow (it keeps its
+   horizontal place, only its top is set) and the title is pushed down
+   below the banner and icon. Editing view keeps the old layout, so
+   there the title stays hidden on notes with a banner.
+   ============================================================ */
+.is-mobile .inline-title {
+  display: block !important;
+  font-size: 1.6em;
+  margin-top: 4px;
+  margin-bottom: 0.6em;
+}
+
+/* Reading view, note with a banner */
+.is-mobile .markdown-preview-sizer:has(.obsidian-banner) .obsidian-banner-wrapper {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+.is-mobile .markdown-preview-sizer:has(.obsidian-banner) .obsidian-banner-wrapper .obsidian-banner-icon {
+  position: absolute !important;
+  margin-top: 0 !important;
+  /* centred on the banner's bottom edge, as before */
+  top: calc(var(--banner-height) + var(--status-strip) - 0.5em - 6px);
+  z-index: 2;
+}
+.is-mobile .markdown-preview-sizer:has(.obsidian-banner) .inline-title {
+  margin-top: calc(var(--banner-height) + var(--status-strip) + 16px);
+}
+/* with an icon, also clear its lower half (64px icon: 32px + 6px) */
+.is-mobile .markdown-preview-sizer:has(.obsidian-banner-icon) .inline-title {
+  margin-top: calc(var(--banner-height) + var(--status-strip) + 38px + 16px);
+}
+
+/* Editing view, note with a banner: keep the title hidden */
+.is-mobile .markdown-source-view:has(.obsidian-banner) .inline-title {
+  display: none !important;
+}
