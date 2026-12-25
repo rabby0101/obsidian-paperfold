@@ -2225,9 +2225,19 @@ body.is-mobile.is-ios .rb-home {
 .is-mobile .markdown-preview-sizer:has(.obsidian-banner) .inline-title {
   margin-top: calc(var(--banner-height) + var(--status-strip) + 16px);
 }
-/* with an icon, also clear its lower half (64px icon: 32px + 6px) */
+/* With an icon, the title sits beside it, in the icon's lower half just
+   under the banner edge. The icon box is 76px square (64px emoji + 6px
+   padding each side) and straddles the edge, so its lower half is 38px:
+   the title is centred on the icon and clears it on the left, and
+   margin-bottom keeps the note body below the icon. */
 .is-mobile .markdown-preview-sizer:has(.obsidian-banner-icon) .inline-title {
-  margin-top: calc(var(--banner-height) + var(--status-strip) + 38px + 16px);
+  /* measured on the tablet: centred on the icon, which sits on the banner edge */
+  font-size: 1.85em;
+  margin-top: calc(var(--banner-height) + var(--status-strip) - 42px);
+  margin-bottom: 20px;
+  padding-left: 86px;
+  min-height: 44px;
+  line-height: 44px;
 }
 
 /* Editing view, note with a banner: keep the title hidden */
