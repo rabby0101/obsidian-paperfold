@@ -1232,7 +1232,7 @@ div.notice {
    it uses — auto margins or left+transform — so both are overridden.
    Whichever one is in play, the other is harmless. Vertical position is
    left alone. */
-body.is-android .mobile-navbar {
+body.is-mobile .mobile-navbar {
   left: auto !important;
   right: 14px !important;
   transform: none !important;
@@ -1260,7 +1260,7 @@ body.is-android .mobile-navbar {
    body, html and the app container itself are out of reach and the
    app's own background can't be stripped. The pill keeps its own
    background because the navbar is not matched — only its ancestors. */
-body.is-mobile.is-android .app-container *:has(.mobile-navbar) {
+body.is-mobile .app-container *:has(.mobile-navbar) {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
@@ -1285,13 +1285,13 @@ body.is-mobile.is-android .app-container *:has(.mobile-navbar) {
    containers — only the navbar's own wrapper collapses. The clearance
    at the end of a note comes from the .view-content padding-bottom
    further down this file, not from this reserved row. */
-body.is-mobile.is-android .mobile-navbar {
+body.is-mobile .mobile-navbar {
   position: fixed !important;
   bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
   z-index: 40 !important;
 }
 
-body.is-mobile.is-android .app-container *:has(> .mobile-navbar):not(.workspace):not(.workspace-split):not(.workspace-drawer) {
+body.is-mobile .app-container *:has(> .mobile-navbar):not(.workspace):not(.workspace-split):not(.workspace-drawer) {
   height: 0 !important;
   min-height: 0 !important;
   max-height: 0 !important;
@@ -1312,7 +1312,7 @@ body.is-mobile.is-android .app-container *:has(> .mobile-navbar):not(.workspace)
    Obsidian mobile is a WebView. If a build ever lacks support the
    @supports block below swaps in an opaque fill, since a transparent
    pill with no blur would leave the icons sitting on raw text. */
-body.is-mobile.is-android .mobile-navbar {
+body.is-mobile .mobile-navbar {
   background: rgba(255, 255, 255, .07) !important;
   backdrop-filter: blur(22px) saturate(180%) !important;
   -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
@@ -1324,7 +1324,7 @@ body.is-mobile.is-android .mobile-navbar {
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  body.is-mobile.is-android .mobile-navbar {
+  body.is-mobile .mobile-navbar {
     background: rgba(28, 28, 28, .92) !important;
   }
 }
@@ -1346,7 +1346,7 @@ body.is-mobile.is-android .mobile-navbar {
    Caution: a mask applies to the element's children too. With four
    navbar icons they sit two either side of centre and clear the bite —
    but if a fifth is ever added, one may get clipped. */
-body.is-mobile.is-android .mobile-navbar {
+body.is-mobile .mobile-navbar {
   /* Inset from all three edges, not full-bleed.
 
      The mockup's bar floats: it is narrower than the screen and sits
@@ -1393,18 +1393,18 @@ body.is-mobile.is-android .mobile-navbar {
    button sits too high or too low against the bar, that one number is
    the thing to change. Subtracting half the button's height (32px of
    64px) puts its centre exactly on the bar's top edge. */
-body.is-mobile.is-android {
+body.is-mobile {
   --rb-dock-h: 64px;
 }
 
-body.is-mobile.is-android .rb-home {
+body.is-mobile .rb-home {
   left: 50% !important;
   right: auto !important;
   bottom: calc(var(--rb-dock-h) + env(safe-area-inset-bottom, 0px) - 32px) !important;
   transform: translateX(-50%);
   z-index: 46;
 }
-body.is-mobile.is-android .rb-home:active {
+body.is-mobile .rb-home:active {
   transform: translateX(-50%) scale(.88);
 }
 
@@ -1434,7 +1434,7 @@ html body.is-mobile.rb-drawer-open .mobile-navbar {
    it (no position or wrapper games at all); it's only shrunk to its
    contents and pushed right, which turns the bar into a pill without
    touching layout. */
-body.is-mobile.is-ios .mobile-navbar {
+body.rb-ios-legacy .mobile-navbar {
   /* fit-content keeps not taking on this WebView — the bar is still
      drawing full width — so there's a hard cap as well. 330px is the
      five icons plus their padding, measured off the screenshot rather
@@ -1469,7 +1469,7 @@ body.is-mobile.is-ios .mobile-navbar {
    white, because you run light on the iPhone and dark on the Android —
    a hardcoded rgba(255,255,255,.07) would vanish on one of them. */
 @supports not (background: color-mix(in srgb, red 50%, transparent)) {
-  body.is-mobile.is-ios .mobile-navbar {
+  body.rb-ios-legacy .mobile-navbar {
     background: var(--background-primary) !important;
   }
 }
@@ -1728,7 +1728,7 @@ body:not(.is-mobile) :is(.mod-left-split, .mod-right-split) .workspace-leaf-cont
      · smooth curved notch (SVG mask, like the mockup)
      · fixed 64px height so the button centres exactly on the top edge
      · a gap in the middle so no icon sits under the button */
-body.is-mobile.is-android .mobile-navbar {
+body.is-mobile .mobile-navbar {
   height: 64px !important;
   min-height: 64px !important;
   bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
@@ -1754,19 +1754,19 @@ body.is-mobile.is-android .mobile-navbar {
   -webkit-mask-repeat: no-repeat !important;
   mask-repeat: no-repeat !important;
 }
-body.is-mobile.is-android .mobile-navbar-actions {
+body.is-mobile .mobile-navbar-actions {
   width: 100% !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-evenly !important;
 }
 /* gap in the middle for the home button: push the 2nd visible icon left */
-body.is-mobile.is-android .mobile-navbar-action:nth-child(2 of .mobile-navbar-action:not([aria-label="Navigate back"]):not([aria-label="Navigate forward"])) {
+body.is-mobile .mobile-navbar-action:nth-child(2 of .mobile-navbar-action:not([aria-label="Navigate back"]):not([aria-label="Navigate forward"])) {
   margin-right: 84px !important;
 }
 
 /* home button: centre on the bar's top edge (10 + 64 − 32 = 42px) */
-body.is-mobile.is-android .rb-home {
+body.is-mobile .rb-home {
   bottom: calc(42px + env(safe-area-inset-bottom, 0px)) !important;
   background: var(--interactive-accent) !important;
   color: var(--text-on-accent) !important;
@@ -1780,7 +1780,7 @@ body.is-mobile.is-android .rb-home {
    to the left and the notch (centred on the bar) missed the home button
    (centred on the screen). Force the bar to span the screen so both
    share the same centre. */
-body.is-mobile.is-android .mobile-navbar {
+body.is-mobile .mobile-navbar {
   position: fixed !important;
   left: 14px !important;
   right: 14px !important;
@@ -1792,7 +1792,7 @@ body.is-mobile.is-android .mobile-navbar {
   flex: none !important;
   align-self: auto !important;
 }
-body.is-mobile.is-android .rb-home {
+body.is-mobile .rb-home {
   left: 50vw !important;
   right: auto !important;
 }
@@ -1800,12 +1800,12 @@ body.is-mobile.is-android .rb-home {
 /* v2: translucency back — frosted glass, same as before, notch kept.
    The tint is a touch stronger than the old .07 so the cut-out still
    reads against the page behind it. */
-body.is-mobile.is-android .mobile-navbar {
+body.is-mobile .mobile-navbar {
   background: rgba(255, 255, 255, .10) !important;
   backdrop-filter: blur(22px) saturate(180%) !important;
   -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
 }
-body.is-mobile.is-android .rb-home {
+body.is-mobile .rb-home {
   background: color-mix(in srgb, var(--interactive-accent) 55%, transparent) !important;
   backdrop-filter: blur(22px) saturate(180%) !important;
   -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
@@ -1814,33 +1814,33 @@ body.is-mobile.is-android .rb-home {
 /* v2: icons in two tight pairs at the outer ends — search + on the
    left, tabs ☰ on the right — so nothing runs into the notch.
    Replaces the centre-gap margin above. */
-body.is-mobile.is-android .mobile-navbar,
-body.is-mobile.is-android .mobile-navbar-actions {
+body.is-mobile .mobile-navbar,
+body.is-mobile .mobile-navbar-actions {
   justify-content: flex-start !important;
   gap: 10px !important;
 }
-body.is-mobile.is-android .mobile-navbar {
+body.is-mobile .mobile-navbar {
   padding: 0 18px !important;
 }
-body.is-mobile.is-android .mobile-navbar-action {
+body.is-mobile .mobile-navbar-action {
   margin: 0 !important;
   flex: 0 0 auto !important;
 }
-body.is-mobile.is-android .mobile-navbar-action:nth-child(2 of .mobile-navbar-action:not([aria-label="Navigate back"]):not([aria-label="Navigate forward"])) {
+body.is-mobile .mobile-navbar-action:nth-child(2 of .mobile-navbar-action:not([aria-label="Navigate back"]):not([aria-label="Navigate forward"])) {
   margin-right: auto !important;
 }
 
 /* v2 fix: the "2nd visible icon" selector missed (it counted a hidden
    button), so nothing pushed the pairs apart. Target the + by its icon
    instead, and make sure the row spans the whole bar. */
-body.is-mobile.is-android .mobile-navbar-action:nth-child(2 of .mobile-navbar-action:not([aria-label="Navigate back"]):not([aria-label="Navigate forward"])) {
+body.is-mobile .mobile-navbar-action:nth-child(2 of .mobile-navbar-action:not([aria-label="Navigate back"]):not([aria-label="Navigate forward"])) {
   margin-right: 0 !important;
 }
-body.is-mobile.is-android .mobile-navbar-actions {
+body.is-mobile .mobile-navbar-actions {
   flex: 1 1 auto !important;
   width: 100% !important;
 }
-body.is-mobile.is-android .mobile-navbar-action:has(svg.lucide-plus) {
+body.is-mobile .mobile-navbar-action:has(svg.lucide-plus) {
   margin-right: auto !important;
 }
 
@@ -1849,30 +1849,30 @@ body.is-mobile.is-android .mobile-navbar-action:has(svg.lucide-plus) {
    which wiped out translateX(-50%) while it played — so the button
    popped in 32px right of centre and snapped back when it finished.
    50vw minus half the 64px button needs no transform at all. */
-body.is-mobile.is-android .rb-home {
+body.is-mobile .rb-home {
   left: calc(50vw - 32px) !important;
   transform: none;
 }
-body.is-mobile.is-android .rb-home:active {
+body.is-mobile .rb-home:active {
   transform: scale(.88);
 }
 
 /* home button follows the dock when it hides on scroll */
-body.is-mobile.is-android .rb-home {
+body.is-mobile .rb-home {
   transition: translate .25s ease, opacity .2s ease;
 }
-body.is-mobile.is-android .rb-home.rb-dock-gone {
+body.is-mobile .rb-home.rb-dock-gone {
   opacity: 0;
   pointer-events: none;
 }
 
 /* hide = shrink away, show = pop back with a little overshoot.
    Uses the `scale` property so it doesn't fight transform/translate. */
-body.is-mobile.is-android .rb-home {
+body.is-mobile .rb-home {
   transition: translate .25s ease, opacity .18s ease, scale .32s cubic-bezier(.34, 1.56, .64, 1);
   scale: 1;
 }
-body.is-mobile.is-android .rb-home.rb-dock-gone {
+body.is-mobile .rb-home.rb-dock-gone {
   scale: 0;
   opacity: 0;
   pointer-events: none;
@@ -1928,9 +1928,9 @@ body.is-mobile .workspace-drawer .workspace-drawer-active-tab-content .view-cont
    button wears the same frosted glass as the pill; only its icon
    carries the accent colour. !important beats the inline `bottom` the
    Homepage plugin sets while it guesses the bar's position. */
-body.is-mobile.is-ios { --rb-ios-dock: 52px; }
+body.rb-ios-legacy { --rb-ios-dock: 52px; }
 
-body.is-mobile.is-ios .mobile-navbar {
+body.rb-ios-legacy .mobile-navbar {
   height: var(--rb-ios-dock) !important;
   min-height: var(--rb-ios-dock) !important;
   max-height: var(--rb-ios-dock) !important;
@@ -1939,7 +1939,7 @@ body.is-mobile.is-ios .mobile-navbar {
   align-items: center !important;
 }
 
-body.is-mobile.is-ios .rb-home {
+body.rb-ios-legacy .rb-home {
   width: var(--rb-ios-dock) !important;
   height: var(--rb-ios-dock) !important;
   left: 14px !important;
@@ -1952,14 +1952,14 @@ body.is-mobile.is-ios .rb-home {
   box-shadow: 0 8px 28px -6px rgba(0, 0, 0, .28) !important;
   color: var(--interactive-accent) !important;
 }
-body.is-mobile.is-ios .rb-home svg { width: 22px !important; height: 22px !important; }
+body.rb-ios-legacy .rb-home svg { width: 22px !important; height: 22px !important; }
 
 /* iOS fix 2 (from a real iPhone screenshot): the WebView's bottom edge
    already sits above the home indicator, so the pill stands 8px off it,
    not a full safe-area inset. Same 8px for the home button puts both on
    one baseline. The pale accent icon was hard to see on white glass:
    icon in normal text colour, glass lightly tinted with the accent. */
-body.is-mobile.is-ios .rb-home {
+body.rb-ios-legacy .rb-home {
   bottom: 8px !important;
   color: var(--text-normal) !important;
   background: color-mix(in srgb, var(--interactive-accent) 30%, color-mix(in srgb, var(--background-primary) 55%, transparent)) !important;
@@ -1974,7 +1974,7 @@ body.is-mobile.is-ios .rb-home {
    (measured from an iPhone screenshot: the pill sits 32px above the
    WebView's bottom, not 8px), so the bottom offset is 32px.
    Colours are left to the accent-tinted glass rule above. */
-body.is-mobile.is-ios .rb-home {
+body.rb-ios-legacy .rb-home {
   translate: none !important;
   bottom: 32px !important;
 }
@@ -1986,18 +1986,18 @@ body.is-mobile.is-ios .rb-home {
    drips into the home button, which swells once as it "swallows" it and
    stays on screen. Scrolling back up pours the pill out again and it
    settles smoothly, no overshoot. Hide = ease-in, show = ease-out. Android is untouched. */
-body.is-mobile.is-ios .mobile-navbar {
+body.rb-ios-legacy .mobile-navbar {
   transform-origin: left center !important;
   transition:
     transform .3s cubic-bezier(.22, 1, .36, 1),
     opacity .1s ease,
     border-radius .24s ease !important;
 }
-body.is-mobile.is-ios .mobile-navbar > * {
+body.rb-ios-legacy .mobile-navbar > * {
   transition: opacity .12s ease .12s;
 }
 
-html body.is-mobile.is-ios.is-hidden-nav .mobile-navbar {
+html body.rb-ios-legacy.is-hidden-nav .mobile-navbar {
   /* override whatever Obsidian uses to slide the bar off */
   translate: none !important;
   bottom: 0px !important;
@@ -2011,7 +2011,7 @@ html body.is-mobile.is-ios.is-hidden-nav .mobile-navbar {
     transform .22s cubic-bezier(.55, 0, .85, .25),
     opacity .08s ease .14s !important;
 }
-html body.is-mobile.is-ios.is-hidden-nav .mobile-navbar > * {
+html body.rb-ios-legacy.is-hidden-nav .mobile-navbar > * {
   opacity: 0;
   transition: opacity .06s ease;
 }
@@ -2029,16 +2029,16 @@ html body.is-mobile.is-ios.is-hidden-nav .mobile-navbar > * {
   35%  { transform: scale(.93, 1.05); }
   100% { transform: scale(1, 1); }
 }
-body.is-mobile.is-ios .rb-home {
+body.rb-ios-legacy .rb-home {
   transform-origin: center bottom;
   animation: rb-ios-pour .27s cubic-bezier(.22, 1, .36, 1);
 }
-body.is-mobile.is-ios.is-hidden-nav .rb-home {
+body.rb-ios-legacy.is-hidden-nav .rb-home {
   animation: rb-ios-gulp .36s ease-out .16s both;
 }
 /* the plugin marks the button `rb-dock-gone` once the pill is invisible;
    in the teardrop the button stays, so ignore that on iOS */
-body.is-mobile.is-ios .rb-home.rb-dock-gone {
+body.rb-ios-legacy .rb-home.rb-dock-gone {
   opacity: 1 !important;
   pointer-events: auto !important;
 }
@@ -2049,7 +2049,7 @@ body.is-mobile.is-ios .rb-home.rb-dock-gone {
    drawer. Closing reverses it: the button rises first, then the pill
    pours out of it. `rb-drawer-open` (on <body>) and `.is-hidden` (on the
    button) are both set by the homepage plugin. */
-html body.is-mobile.is-ios.rb-drawer-open .mobile-navbar {
+html body.rb-ios-legacy.rb-drawer-open .mobile-navbar {
   display: flex !important;
   translate: none !important;
   visibility: visible !important;
@@ -2060,22 +2060,22 @@ html body.is-mobile.is-ios.rb-drawer-open .mobile-navbar {
     transform .18s cubic-bezier(.55, 0, .85, .25),
     opacity .07s ease .12s !important;
 }
-html body.is-mobile.is-ios.rb-drawer-open .mobile-navbar > * {
+html body.rb-ios-legacy.rb-drawer-open .mobile-navbar > * {
   opacity: 0;
   transition: opacity .05s ease;
 }
 /* pour back out only after the button is back up */
-html body.is-mobile.is-ios:not(.rb-drawer-open):not(.is-hidden-nav) .mobile-navbar {
+html body.rb-ios-legacy:not(.rb-drawer-open):not(.is-hidden-nav) .mobile-navbar {
   transition:
     transform .3s cubic-bezier(.22, 1, .36, 1) .1s,
     opacity .1s ease .1s,
     border-radius .24s ease !important;
 }
 
-html body.is-mobile.is-ios .rb-home {
+html body.rb-ios-legacy .rb-home {
   transition: transform .19s cubic-bezier(.22, 1, .36, 1), opacity .13s ease;
 }
-html body.is-mobile.is-ios .rb-home.is-hidden {
+html body.rb-ios-legacy .rb-home.is-hidden {
   display: flex !important;
   transform: translateY(14px) scale(.55) !important;
   opacity: 0 !important;
@@ -2090,33 +2090,33 @@ html body.is-mobile.is-ios .rb-home.is-hidden {
    with four icons (232px, measured from an iPhone screenshot) so the
    button's position can be worked out in CSS. Add or remove a navbar
    button and --rb-ios-pill-w needs changing with it. */
-body.is-mobile.is-ios {
+body.rb-ios-legacy {
   --rb-ios-pill-w: 232px;
   --rb-ios-gap: 10px;
 }
 /* the button + gap + pill are centred as one group */
-body.is-mobile.is-ios {
+body.rb-ios-legacy {
   --rb-ios-side: calc((100vw - var(--rb-ios-dock) - var(--rb-ios-gap) - var(--rb-ios-pill-w)) / 2);
 }
-body.is-mobile.is-ios .mobile-navbar {
+body.rb-ios-legacy .mobile-navbar {
   width: var(--rb-ios-pill-w) !important;
   max-width: var(--rb-ios-pill-w) !important;
   margin-left: auto !important;
   margin-right: var(--rb-ios-side) !important;
 }
-body.is-mobile.is-ios .rb-home {
+body.rb-ios-legacy .rb-home {
   left: var(--rb-ios-side) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body.is-mobile.is-ios .mobile-navbar,
-  html body.is-mobile.is-ios.is-hidden-nav .mobile-navbar,
-  html body.is-mobile.is-ios.rb-drawer-open .mobile-navbar,
-  html body.is-mobile.is-ios:not(.rb-drawer-open):not(.is-hidden-nav) .mobile-navbar,
-  html body.is-mobile.is-ios .rb-home,
-  html body.is-mobile.is-ios .rb-home.is-hidden { transition: opacity .12s ease !important; }
-  body.is-mobile.is-ios .rb-home,
-  body.is-mobile.is-ios.is-hidden-nav .rb-home { animation: none; }
+  body.rb-ios-legacy .mobile-navbar,
+  html body.rb-ios-legacy.is-hidden-nav .mobile-navbar,
+  html body.rb-ios-legacy.rb-drawer-open .mobile-navbar,
+  html body.rb-ios-legacy:not(.rb-drawer-open):not(.is-hidden-nav) .mobile-navbar,
+  html body.rb-ios-legacy .rb-home,
+  html body.rb-ios-legacy .rb-home.is-hidden { transition: opacity .12s ease !important; }
+  body.rb-ios-legacy .rb-home,
+  body.rb-ios-legacy.is-hidden-nav .rb-home { animation: none; }
 }
 
 /* ═══════════ Export to PDF ═══════════
@@ -2244,3 +2244,45 @@ body.is-mobile.is-ios .rb-home {
 .is-mobile .markdown-source-view:has(.obsidian-banner) .inline-title {
   display: none !important;
 }
+
+
+
+
+/* Obsidian 1.16 on phones marks the DOM dock `visibility: hidden` (it
+   assumes its native chrome draws the bar). Paperfold draws its own
+   notched dock, so force it visible — and its children, which inherit. */
+html body.is-mobile .mobile-navbar,
+html body.is-mobile .mobile-navbar * {
+  visibility: visible !important;
+}
+
+/* ═══════════ Dock slots (phone widths) ═══════════
+   Five equal columns: search, +, [Home], tabs, menu. Home is centred on the
+   screen, and the bar is centred, so Home lands in the middle column.
+   Back/forward stay display:none, so aren't placed. */
+html body.is-mobile .mobile-navbar {
+  box-sizing: border-box !important;
+  padding: 0 !important;
+}
+html body.is-mobile .mobile-navbar .mobile-navbar-actions {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  align-items: center !important;
+  justify-items: center !important;
+  gap: 0 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html body.is-mobile .mobile-navbar .mobile-navbar-action:not(.mobile-navbar-action-back):not(.mobile-navbar-action-forward) {
+  width: 44px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  justify-content: center !important;
+}
+html body.is-mobile .mobile-navbar .mobile-navbar-action-quick-switcher { grid-column: 1 !important; }
+html body.is-mobile .mobile-navbar .mobile-navbar-action-new-tab       { grid-column: 2 !important; }
+html body.is-mobile .mobile-navbar .mobile-navbar-action-tabs          { grid-column: 4 !important; }
+html body.is-mobile .mobile-navbar .mobile-navbar-action-menu          { grid-column: 5 !important; }
